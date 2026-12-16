@@ -40,4 +40,4 @@ forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keyst
 
 ## License
 
-MIT © athlonUA
+MIT © Lazy Ants Agency
