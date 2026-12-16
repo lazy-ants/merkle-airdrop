@@ -1,5 +1,7 @@
 # merkle-airdrop
 
+[![CI](https://github.com/lazy-ants/merkle-airdrop/actions/workflows/ci.yml/badge.svg)](https://github.com/lazy-ants/merkle-airdrop/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A small, dependency-free Solidity airdrop contract built with [Foundry](https://book.getfoundry.sh/).
 Recipients prove membership in a Merkle tree; after the claim period the owner sweeps what is left.
 
