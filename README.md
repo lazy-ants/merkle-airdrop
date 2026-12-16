@@ -42,4 +42,4 @@ forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keyst
 
 ## License
 
-MIT © Lazy Ants Agency
+MIT © Lazy Ants
