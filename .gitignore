@@ -2,5 +2,7 @@
 /cache/
 /lib/
 /broadcast/
+/airdrop/*
+!/airdrop/example.csv
 .env
 .DS_Store

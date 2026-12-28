@@ -18,6 +18,24 @@ Recipients prove membership in a Merkle tree; after the claim period the owner s
 - **Immutable config**: token, root, deadline and owner cannot change after deployment.
   `sweep` is owner-only and only after `deadline`.
 
+## Build the tree
+
+List the recipients in `airdrop/recipients.csv`, one `address,amount` per line, amounts as integers
+in the token's base units ([example](airdrop/example.csv)):
+
+```bash
+forge script script/BuildTree.s.sol
+```
+
+This prints `MERKLE_ROOT` and the total to fund, and writes `airdrop/claims.json` with the
+arguments of `claim` (`index`, `account`, `amount`, `proof`) for every recipient. Publish that file:
+without a proof nobody can claim. `RECIPIENTS` and `CLAIMS` override the two paths, which have to
+stay inside `airdrop/`; everything there except the example is ignored by git.
+
+A malformed address, a wrong checksum, a duplicate, a zero or a fractional amount stops the script
+with the line number. The root and proofs are the same as those of OpenZeppelin's
+`StandardMerkleTree` for the leaf types `["uint256", "address", "uint256"]`.
+
 ## Develop
 
 ```bash
@@ -28,7 +46,8 @@ forge fmt
 
 Tests cover every leaf (indices 0, 1, 255, 256 to cross bitmap words), double claims, wrong
 amount/account/proof, second-preimage attempt, deadline boundaries, sweep access control,
-non-standard tokens and a fuzz test over arbitrary claims.
+non-standard tokens and a fuzz test over arbitrary claims. The tree builder is tested against the
+contract itself: every proof it makes has to claim, for lists of 1 to 40 recipients.
 
 ## Deploy
 

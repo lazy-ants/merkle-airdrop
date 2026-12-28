@@ -21,7 +21,7 @@ CI runs the last three on every push and pull request; run them locally before y
 - `src/MerkleAirdrop.sol`: the claim contract.
 - `src/libraries`, `src/interfaces`: supporting code and interfaces.
 - `test/`: Foundry tests and mocks.
-- `script/`: deployment scripts.
+- `script/`: the tree builder and the deployment script.
 
 ## Guidelines
 
