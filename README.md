@@ -39,7 +39,7 @@ with the line number. The root and proofs are the same as those of OpenZeppelin'
 ## Develop
 
 ```bash
-forge install foundry-rs/forge-std --no-git
+forge install foundry-rs/forge-std@v1.18.0 --no-git
 forge test -vvv
 forge fmt
 ```

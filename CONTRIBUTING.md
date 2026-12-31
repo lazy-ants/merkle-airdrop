@@ -8,13 +8,20 @@ audited; see the README before using it with real funds.
 [Foundry](https://book.getfoundry.sh/) with Solidity 0.8.26 (set in `foundry.toml`).
 
 ```sh
-forge install foundry-rs/forge-std --no-git
+forge install foundry-rs/forge-std@v1.18.0 --no-git
 forge fmt --check
 forge build --sizes
 forge test -vvv
 ```
 
 CI runs the last three on every push and pull request; run them locally before you open one.
+
+CI also compares the gas of the contract tests with `.gas-snapshot`. When a change moves it, update
+the file with Foundry 1.11.0, the version CI uses (others count gas differently):
+
+```sh
+forge snapshot --match-contract MerkleAirdropTest --no-match-test '^testFuzz'
+```
 
 ## Layout
 

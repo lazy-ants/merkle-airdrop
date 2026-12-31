@@ -1,4 +1,3 @@
-MerkleAirdropTest:testFuzz_randomClaimsNeverVerify(uint256,address,uint256) (runs: 512, μ: 42928, ~: 42868)
 MerkleAirdropTest:test_bitmapWordsAreIndependent() (gas: 115182)
 MerkleAirdropTest:test_cannotClaimTwice() (gas: 127557)
 MerkleAirdropTest:test_claimAfterDeadlineReverts() (gas: 45733)
