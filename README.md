@@ -56,6 +56,10 @@ export TOKEN=0x... MERKLE_ROOT=0x... CLAIM_DAYS=30 OWNER=0x...
 forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keystore>
 ```
 
+The settings are final and unclaimed tokens stay in the contract until the deadline, so the script
+stops before sending anything if `TOKEN` has no code on the chain behind `--rpc-url`, the root is
+zero, or `CLAIM_DAYS` is not between 1 and 3650 (a Unix timestamp there would lock the rest for good).
+
 > Not audited. Review before putting real funds behind it. Fee-on-transfer and rebasing tokens
 > are not supported: fund the contract with the exact amount and verify balances.
 
